@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "app.lovable.cardio_insight_kit.twa",
+    "sha256_cert_fingerprints": ["E3:E2:9E:44:31:8C:33:7F:0F:83:E8:A7:45:15:42:7B:4C:83:BC:FA:83:50:91:ED:BC:80:AC:53:D5:83:FB:00"]
+  }
+}]

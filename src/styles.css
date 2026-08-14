@@ -1,0 +1,155 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-vital-bpm: var(--vital-bpm);
+  --color-vital-spo2: var(--vital-spo2);
+  --color-vital-hb: var(--vital-hb);
+  --color-chart-1: var(--vital-bpm);
+  --color-chart-2: var(--vital-spo2);
+  --color-chart-3: var(--vital-hb);
+  --color-chart-4: var(--muted-foreground);
+  --color-chart-5: var(--primary);
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --radius: 1rem;
+  --background: oklch(0.16 0.02 250);
+  --foreground: oklch(0.96 0.005 250);
+  --card: oklch(0.21 0.024 252);
+  --card-foreground: oklch(0.96 0.005 250);
+  --popover: oklch(0.21 0.024 252);
+  --popover-foreground: oklch(0.96 0.005 250);
+  --primary: oklch(0.78 0.15 178);
+  --primary-foreground: oklch(0.18 0.03 200);
+  --secondary: oklch(0.27 0.025 252);
+  --secondary-foreground: oklch(0.94 0.005 250);
+  --muted: oklch(0.26 0.02 252);
+  --muted-foreground: oklch(0.68 0.02 252);
+  --accent: oklch(0.3 0.04 252);
+  --accent-foreground: oklch(0.96 0.005 250);
+  --destructive: oklch(0.63 0.2 22);
+  --destructive-foreground: oklch(0.98 0.005 250);
+  --border: oklch(0.3 0.02 252);
+  --input: oklch(0.3 0.02 252);
+  --ring: oklch(0.78 0.15 178);
+
+  --vital-bpm: oklch(0.7 0.19 18);
+  --vital-spo2: oklch(0.75 0.14 220);
+  --vital-hb: oklch(0.74 0.15 300);
+
+  --grad-surface: linear-gradient(
+    150deg,
+    color-mix(in oklab, var(--card) 92%, white 8%),
+    var(--card) 60%
+  );
+  --grad-glow: radial-gradient(
+    60% 60% at 50% 0%,
+    color-mix(in oklab, var(--primary) 22%, transparent),
+    transparent 70%
+  );
+  --shadow-panel: 0 24px 60px -24px oklch(0 0 0 / 0.7);
+  --shadow-ring: 0 0 0 1px color-mix(in oklab, var(--primary) 28%, transparent);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    background-image:
+      radial-gradient(
+        90% 60% at 50% -10%,
+        color-mix(in oklab, var(--primary) 12%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        50% 40% at 100% 100%,
+        color-mix(in oklab, var(--vital-hb) 10%, transparent),
+        transparent 70%
+      );
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@utility panel {
+  background-image: var(--grad-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-panel);
+}
+
+@utility num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+@utility beat-pulse {
+  animation: beatPulse 0.45s ease-out;
+}
+
+@keyframes beatPulse {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@utility ring-sweep {
+  animation: ringSweep 2.4s linear infinite;
+}
+
+@keyframes ringSweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
